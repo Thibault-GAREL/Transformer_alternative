@@ -244,6 +244,7 @@ Titans keeps a small neural memory updated while it reads, so surprising tokens 
 - [llm-harness](https://github.com/Thibault-GAREL/LLM_harness) (the agent loop that runs a trained model)
 - [native-sparse-attention](https://github.com/Thibault-GAREL/Native_Sparse_Attention) (how DeepSeek makes attention read fewer tokens without losing quality)
 - [types-of-generative-models](https://github.com/Thibault-GAREL/Type_of_Generative_models) (how the six families of generative models learn to create new data)
+- [discrete-diffusion-error-correction](https://github.com/Thibault-GAREL/On_the-Error-Correcting_Effects_of_Stochasticity_in_Discrete_Diffusion_project) (why random back and forth moves repair the errors of discrete diffusion)
 
 </details>
 

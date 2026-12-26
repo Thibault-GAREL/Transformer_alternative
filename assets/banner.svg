@@ -1,5 +1,5 @@
 <svg viewBox="0 0 1000 314" xmlns="http://www.w3.org/2000/svg" width="1000" height="314" preserveAspectRatio="xMidYMid meet">
-  <title>transformer-alternatives, what replaces attention when the KV cache stops fitting</title>
+  <title>transformer-alternatives, what takes over part of the attention when the KV cache gets too big</title>
   <!--
   NODE REGISTRY (x, y, w, h)
   C1  65 134 270 80    C2 365 134 270 80    C3 665 134 270 80
@@ -22,7 +22,7 @@
 
   <!-- Title -->
   <text x="500" y="56" font-size="26" font-weight="700" fill="#111827" text-anchor="middle">transformer-alternatives</text>
-  <text x="500" y="80" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">what replaces attention once the KV cache stops fitting, and what each swap actually costs</text>
+  <text x="500" y="80" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">what takes over part of the attention when the KV cache gets too big, and what it costs</text>
   <line x1="450" y1="100" x2="550" y2="100" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
 
   <!-- C1 full attention -->
@@ -33,7 +33,7 @@
   <!-- C2 hybrid -->
   <rect x="365" y="134" width="270" height="80" rx="12" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.8" filter="url(#shadow-sm)"/>
   <text x="500" y="168" font-size="14" font-weight="600" fill="#1E293B" text-anchor="middle">Hybrid, 3 linear to 1 attention</text>
-  <text x="500" y="190" font-size="11" font-weight="400" fill="#975a13" text-anchor="middle">where everyone landed in 2026</text>
+  <text x="500" y="190" font-size="11" font-weight="400" fill="#975a13" text-anchor="middle">used by several recent models</text>
 
   <!-- C3 recurrent -->
   <rect x="665" y="134" width="270" height="80" rx="12" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5" filter="url(#shadow-sm)"/>

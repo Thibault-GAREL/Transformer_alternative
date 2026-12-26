@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 820" preserveAspectRatio="xMidYMid meet" width="1360" height="820">
-  <title>What replaces attention inside the block, and what each choice costs</title>
+  <title>What takes over part of the attention inside the block, and what it costs</title>
 
   <!-- NODE REGISTRY (x, y, w, h)
        P1 panel   |  40 | 110 | 380 | 440      P1 Input   |  72 | 170 | 316 |  48
@@ -36,8 +36,8 @@
   <rect x="0" y="0" width="1360" height="820" fill="#FFFFFF"/>
 
   <!-- ===================== TITLE ===================== -->
-  <text x="40" y="52" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="700" fill="#1E293B">What replaces attention, and what it costs</text>
-  <text x="40" y="76" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748B">Only the mixing layer changes. Everything else in the block stays exactly where it was.</text>
+  <text x="40" y="52" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="700" fill="#1E293B">What takes over part of the attention, and what it costs</text>
+  <text x="40" y="76" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="400" fill="#64748B">Only the layer that mixes the tokens changes.</text>
 
   <!-- ===================== PANEL 1: transformer ===================== -->
   <rect x="40" y="110" width="380" height="440" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/>
@@ -71,7 +71,7 @@
 
   <rect x="492" y="250" width="316" height="110" rx="10" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.8" filter="url(#shadow-md)"/>
   <text x="650" y="282" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1E293B">SSM or linear attention</text>
-  <text x="650" y="302" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="400" fill="#6B7280">each token overwrites one fixed state</text>
+  <text x="650" y="302" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="400" fill="#6B7280">each token updates one fixed state</text>
   <text x="650" y="332" text-anchor="middle" font-family="'Cascadia Mono', Consolas, monospace" font-size="13" font-weight="600" fill="#0E7490">hₜ = A·hₜ₋₁ + B·xₜ</text>
 
   <rect x="492" y="392" width="316" height="70" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.4" filter="url(#shadow-sm)"/>
@@ -87,7 +87,7 @@
 
   <!-- ===================== PANEL 3: hybrid ===================== -->
   <rect x="880" y="110" width="440" height="440" rx="14" fill="#FEF9C3" fill-opacity="0.35" stroke="#EAB308" stroke-width="1.6"/>
-  <text x="912" y="140" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4" fill="#975a13">HYBRID BLOCK, WHAT ACTUALLY SHIPS</text>
+  <text x="912" y="140" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="0.4" fill="#975a13">HYBRID BLOCK</text>
 
   <rect x="912" y="170" width="376" height="48" rx="10" fill="#FFEDD5" stroke="#F97316" stroke-width="1.4" filter="url(#shadow-sm)"/>
   <text x="1100" y="199" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" fill="#1E293B">Input tokens</text>
@@ -144,12 +144,12 @@
   <text x="912" y="632" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748B">Memory</text>
   <text x="1008" y="632" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#975a13">about a quarter of full attention</text>
   <text x="912" y="654" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748B">Compute</text>
-  <text x="1008" y="654" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#975a13">near linear</text>
+  <text x="1008" y="654" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#975a13">O(n²), but on 1 layer in 4</text>
   <text x="912" y="676" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748B">Exact recall</text>
   <text x="1008" y="676" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#065F46">yes, the attention layers do it</text>
 
   <!-- ===================== NOTE ===================== -->
   <rect x="40" y="742" width="1280" height="52" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
-  <text x="72" y="766" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E293B">The 2026 convergence</text>
-  <text x="72" y="784" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748B">NVIDIA Nemotron 3 Nano, Qwen 3.5 and Mamba-3 landed independently on the same recipe, roughly 75% linear layers, 25% softmax attention, and a sparse MoE feed-forward.</text>
+  <text x="72" y="766" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E293B">Recent examples</text>
+  <text x="72" y="784" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="400" fill="#64748B">Qwen 3.5 has three linear layers for one attention layer. NVIDIA Nemotron 3 Nano has mostly Mamba-2 layers, with a few attention layers.</text>
 </svg>
